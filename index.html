@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StudyMesh — study notes with an agent network</title>
+    <meta name="description" content="StudyMesh is an open agentic website: a multi-agent network that answers questions grounded in your study notes, builds practice quizzes, and can be discovered and called by other agentic websites.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='7' cy='7' r='4' fill='%234f46e5'/%3E%3Ccircle cx='25' cy='7' r='4' fill='%237c3aed'/%3E%3Ccircle cx='16' cy='24' r='4' fill='%232563eb'/%3E%3Cpath d='M10 9l4 11M22 9l-4 11M11 7h10' stroke='%2394a3b8' stroke-width='2'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="site.js"></script>
+    <script type="module" src="page.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-inner">
+        <p class="brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="7" cy="7" r="4" fill="#a5b4fc"/><circle cx="25" cy="7" r="4" fill="#c4b5fd"/><circle cx="16" cy="24" r="4" fill="#93c5fd"/><path d="M10 9l4 11M22 9l-4 11M11 7h10" stroke="#e0e7ff" stroke-width="2"/></svg>
+          StudyMesh
+          <span class="brand-badge">Open Agentic Web</span>
+        </p>
+        <h1>Your study notes, <span class="grad">alive with agents.</span></h1>
+        <p class="tagline">StudyMesh is a study-notes website run by a small network of AI agents.
+          Ask a question and the agents answer <strong>only from the notes on this page</strong> —
+          no invented facts. Ask for a quiz and they build one from the same notes.
+          And because this site publishes an <a href="agent-manifest.json">agent manifest</a>,
+          other agentic websites can discover and call these agents too.</p>
+        <ul class="hero-chips">
+          <li>Grounded answers — notes only</li>
+          <li>Practice quizzes in one ask</li>
+          <li>You confirm every save</li>
+          <li>No key needed to try it</li>
+        </ul>
+        <p class="hero-actions">
+          <a class="btn btn-primary" href="#assistant">Ask the assistant</a>
+          <a class="btn btn-ghost" href="#notes-heading">Browse the notes</a>
+        </p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section aria-labelledby="notes-heading" class="notes-col">
+        <div class="section-head">
+          <h2 id="notes-heading">My study notes</h2>
+          <label class="filter">
+            <span class="visually-hidden">Filter notes</span>
+            <input id="notes-filter" type="search" placeholder="Filter notes… (try “deadlock”)">
+          </label>
+        </div>
+        <p class="section-sub" id="notes-count"></p>
+        <div id="notes-list"></div>
+        <p id="notes-empty" class="empty-state" hidden>No notes match that filter. Clear it to see the whole corpus.</p>
+
+        <div class="bookmarks-card">
+          <h3>Bookmarks</h3>
+          <p class="section-sub">Topics you asked the assistant to save for revision. Nothing is saved without your confirmation.</p>
+          <ul id="bookmarks-list"><li class="empty">No bookmarks yet. Ask the assistant to save one.</li></ul>
+        </div>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask StudyMesh</h2>
+        <p>Ask about the notes, or say <em>“Quiz me on Big O notation.”</em> Answers are grounded
+          in the notes — if the notes do not cover a topic, the assistant says so and names what they do cover.</p>
+        <p class="assistant-note">By default the site runs on a built-in mock model: no key, no cost, nothing leaves your browser.
+          Add your own provider key or a local model in the settings below and the same agents run on it instead.
+          Anything that changes the page — like saving a bookmark — asks for your confirmation first.</p>
+        <p id="assistant-status" role="status"><span class="status-dot"></span>Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+
+    <section class="how" aria-labelledby="how-heading">
+      <h2 id="how-heading">How it works</h2>
+      <ol class="how-grid">
+        <li>
+          <h3>1 · A network, not a chatbot</h3>
+          <p>A front agent (<code>study_concierge</code>) delegates: explanations go to a summarizer agent,
+            quizzes to a quiz agent. The full network is published as
+            <a href="study_mesh.network.json">study_mesh.network.json</a> and runs entirely in your browser.</p>
+        </li>
+        <li>
+          <h3>2 · Grounded, or silent</h3>
+          <p>Agents may only use facts returned by the site's <code>search_notes</code> action.
+            If the corpus has no answer, they say so — the honesty is enforced by the tool, not by politeness.</p>
+        </li>
+        <li>
+          <h3>3 · Open to other agents</h3>
+          <p><a href="agent-manifest.json">agent-manifest.json</a> and <a href="links.json">links.json</a>
+            describe the network, its actions and its peer policy, so another agentic website can find
+            StudyMesh, ask permission, and call its agents on the visitor's own model and key.</p>
+        </li>
+      </ol>
+    </section>
+
+    <footer>
+      <p><strong>StudyMesh</strong> — built for the Open Agentic Web Challenge (Cognizant).
+        Runtime: the open agentic web reference runtime (Apache-2.0). This site's own code: MIT.</p>
+      <p>Artifacts:
+        <a href="agent-manifest.json">agent-manifest.json</a> ·
+        <a href="study_mesh.network.json">study_mesh.network.json</a> ·
+        <a href="links.json">links.json</a> ·
+        <a href="agent-mcp.json">agent-mcp.json</a></p>
+    </footer>
+  </body>
+</html>

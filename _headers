@@ -1,0 +1,16 @@
+# CORS for the public agentic-web artifacts, so other agentic websites can
+# fetch them cross-origin (spec: manifest, network definition, links and
+# discovery files must be public GET with CORS enabled). Honoured by
+# Netlify and Cloudflare Pages; ignored by hosts that do not read _headers
+# (GitHub Pages already sends Access-Control-Allow-Origin: * itself —
+# verify after deploying).
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/study_mesh.network.json
+  Access-Control-Allow-Origin: *
+/links.json
+  Access-Control-Allow-Origin: *
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/.well-known/*
+  Access-Control-Allow-Origin: *

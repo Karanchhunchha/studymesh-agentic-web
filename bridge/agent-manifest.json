@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "study_mesh"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

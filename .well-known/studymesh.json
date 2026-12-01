@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "study_mesh",
+        "study_concierge"
+      ],
+      "front_man": "study_concierge",
+      "network": "study_mesh",
+      "url": "study_mesh"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "studymesh-link/v1"
+}
